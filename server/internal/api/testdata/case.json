@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "title": "Image worker",
+  "text": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: image-worker\n  namespace: default\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: image-worker\n  strategy:\n    type: Recreate\n  minReadySeconds: 0\n  progressDeadlineSeconds: 600\n  template:\n    metadata:\n      labels:\n        app: image-worker\n    spec:\n      terminationGracePeriodSeconds: 30\n      containers:\n        - name: worker\n          image: image-worker:1.9.0\n          readinessProbe:\n            exec:\n              command:\n                - <command>\n            initialDelaySeconds: 0\n            periodSeconds: 5\n            timeoutSeconds: 1\n            successThreshold: 1\n            failureThreshold: 3\n",
+  "facts": {
+    "boot": 8,
+    "warmup": 12,
+    "drain": 5,
+    "lag": 5,
+    "needs": 2
+  }
+}
