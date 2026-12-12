@@ -17,6 +17,8 @@ export interface Finding {
   fields: string[]
   /** Seconds on the timeline to show. */
   at: number[]
+  /** Pods the finding is about, on the board of its story. */
+  pods?: number[]
   fix: string
 }
 
@@ -54,6 +56,7 @@ export function findings(w: Workload, good: Rollout, bad: Rollout): Finding[] {
       detail: `The app needs ${secs(f.warmup)} to answer, but \`${probe}\` gives up after ${secs(budget)} (\`initialDelaySeconds: ${p.initialDelay}\`, \`periodSeconds: ${p.period}\`, \`failureThreshold: ${p.failure}\`) and the kubelet restarts the container${good.done === undefined ? ', again and again, with a longer wait each time' : ''}.`,
       fields: [`containers[${w.container}].${probe}`],
       at: [restarts[0]!.restarts[0]!],
+      pods: restarts.map((p) => p.id),
       fix: w.startup ? 'Give the startup probe enough tries for the slowest start: `failureThreshold` × `periodSeconds` above the start time.' : 'Add a `startupProbe` with enough tries for the slowest start; liveness only begins once it passes.',
     })
   }
@@ -67,6 +70,7 @@ export function findings(w: Workload, good: Rollout, bad: Rollout): Finding[] {
       detail: `Without a \`readinessProbe\` a pod counts as ready as soon as its container runs. A version that never answers still finishes rolling out in ${secs(bad.done)}, and every request after that fails.`,
       fields: [`containers[${w.container}].readinessProbe`],
       at: [bad.done],
+      pods: uniq(bad.trouble.filter((x) => x.kind === 'broken').map((x) => x.pod)),
       fix: 'Add a `readinessProbe` that only passes when the app can serve.',
     })
   }
@@ -81,6 +85,7 @@ export function findings(w: Workload, good: Rollout, bad: Rollout): Finding[] {
       detail: `With no \`readinessProbe\`, each new pod is added to the load balancers when its container starts, but the app needs ${secs(f.warmup)} to listen. Requests sent to it meanwhile are refused: ${plural(startRefused.length, 'pod')}, ${secs(sum(startRefused.map((x) => x.to - x.from)))} in all.`,
       fields: [`containers[${w.container}].readinessProbe`],
       at: [startRefused[0]!.from],
+      pods: uniq(startRefused.map((x) => x.pod)),
       fix: 'Add a `readinessProbe` against the port the app serves on.',
     })
   }
@@ -95,6 +100,7 @@ export function findings(w: Workload, good: Rollout, bad: Rollout): Finding[] {
       detail: `When a pod is deleted, the kubelet stops it while its removal from the load balancers is still on the way (${secs(f.lag)}). ${w.preStop ? `The \`preStop\` hook holds it for ${secs(hold)}, not long enough` : 'There is no `preStop` hook'}, so the app gets SIGTERM, stops listening, and the requests still sent to it fail. ${plural(stopRefused.length, 'pod')} in this rollout.`,
       fields: [`containers[${w.container}].lifecycle.preStop`],
       at: [stopRefused[0]!.from],
+      pods: uniq(stopRefused.map((x) => x.pod)),
       fix: `Pause before SIGTERM: \`preStop: sleep: seconds: ${f.lag + 3}\`, longer than endpoint removal takes.`,
     })
   }
@@ -110,6 +116,7 @@ export function findings(w: Workload, good: Rollout, bad: Rollout): Finding[] {
       detail: `\`terminationGracePeriodSeconds: ${w.grace}\` has to cover the \`preStop\` pause (${secs(hold)}) and the app's own drain (${secs(f.drain)}). It does not, so the kubelet sends SIGKILL with requests still running${killed.length ? `: ${plural(killed.length, 'pod')} in this rollout` : ', whenever a pod stops'}.`,
       fields: ['spec.template.spec.terminationGracePeriodSeconds'],
       at: killed.length ? [killed[0]!.from] : [],
+      pods: uniq(killed.map((x) => x.pod)),
       fix: `Set \`terminationGracePeriodSeconds: ${Math.ceil(hold + f.drain + 5)}\` or more.`,
     })
   }
@@ -137,6 +144,7 @@ export function findings(w: Workload, good: Rollout, bad: Rollout): Finding[] {
       detail: `New pods never pass readiness, so the rollout stops with ${bad.unavailable ? `${plural(bad.unavailable, 'old pod')} already gone (\`maxUnavailable\`) and ` : 'every old pod still serving and '}${plural(left.new, 'new pod')} waiting. ${bad.failedAt !== undefined ? `After \`progressDeadlineSeconds: ${w.progressDeadline}\` the Deployment reports it failed, at ${secs(bad.failedAt)},` : 'The Deployment reports it failed only later,'} but nothing rolls back: it stays like this until someone runs \`kubectl rollout undo\`.${left.serving < f.needs ? ` That is fewer than the ${f.needs} pods traffic needs.` : ''}`,
       fields: ['spec.strategy.rollingUpdate.maxUnavailable', 'spec.progressDeadlineSeconds'],
       at: [bad.failedAt ?? bad.end],
+      pods: bad.pods.filter((p) => p.version === 'new').map((p) => p.id),
       fix: left.serving < f.needs ? 'Set `maxUnavailable: 0`, so a stuck rollout keeps every old pod, and alert on the Progressing condition or roll back from the deploy pipeline.' : 'Alert on the Progressing condition, or have the deploy pipeline wait with `kubectl rollout status` and undo on failure.',
     })
   }
@@ -169,3 +177,5 @@ export function findings(w: Workload, good: Rollout, bad: Rollout): Finding[] {
 
   return out.sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity))
 }
+
+const uniq = (xs: number[]) => [...new Set(xs)]

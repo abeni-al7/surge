@@ -7,8 +7,10 @@ interface Props {
   needs: number
   /** Blue marker for the suggested fields. */
   marker: 'ink' | 'blue'
-  litPod: number | null
+  litPods: number[]
   litAt: number | null
+  /** What the second marker shows, such as the finding's number. */
+  litLabel?: string
   onPod: (id: number) => void
   label: string
 }
@@ -32,7 +34,7 @@ function useWidth(ref: React.RefObject<HTMLDivElement | null>): number {
   return w
 }
 
-export function Board({ rollout: r, needs, marker, litPod, litAt, onPod, label }: Props) {
+export function Board({ rollout: r, needs, marker, litPods, litAt, litLabel, onPod, label }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const width = Math.max(320, useWidth(box) || 800)
   const end = Math.max(r.end, 10)
@@ -120,13 +122,13 @@ export function Board({ rollout: r, needs, marker, litPod, litAt, onPod, label }
             ))}
           {r.done !== undefined && <Mark x={x(r.done)} y1={4} y2={height - 4} text={`done ${clockOf(r.done)}`} kind="done" />}
           {r.failedAt !== undefined && <Mark x={x(r.failedAt)} y1={4} y2={height - 4} text={`deadline ${clockOf(r.failedAt)}`} kind="deadline" />}
-          {litAt !== null && <line x1={x(litAt) + 0.5} x2={x(litAt) + 0.5} y1={4} y2={height - 4} className="lit-at" />}
+          {litAt !== null && <LitAt x={Math.max(x(litAt), LABELS + 1)} width={width} height={height} text={`${litLabel ? `${litLabel} ` : ''}${clockOf(litAt)}`} />}
         </g>
 
         {/* One magnetic strip per pod: the outgoing shift, then the incoming one. */}
         {shown.map((p, k) => {
           const y = stripsTop + k * ROW
-          const lit = litPod === p.id
+          const lit = litPods.includes(p.id)
           const segs = segments(p, end)
           const name = podLabel(r, p)
           return (
@@ -158,6 +160,21 @@ export function Board({ rollout: r, needs, marker, litPod, litAt, onPod, label }
       </svg>
       {pods.length > MAX_ROWS && <p className="board-more">{pods.length - MAX_ROWS} more pods are in the pod table below.</p>}
     </div>
+  )
+}
+
+function LitAt({ x, width, height, text }: { x: number; width: number; height: number; text: string }) {
+  const w = text.length * 7 + 12
+  // The tag hangs right of the line unless that would run off the board.
+  const tx = x + w > width - PAD ? Math.round(x) - w + 1 : Math.round(x) - 1
+  return (
+    <g className="lit-at" aria-hidden="true">
+      <line x1={Math.round(x)} x2={Math.round(x)} y1={22} y2={height - 4} />
+      <rect x={tx} y={22} width={w} height={17} className="lit-at-tag" />
+      <text x={tx + 6} y={34}>
+        {text}
+      </text>
+    </g>
   )
 }
 

@@ -18,8 +18,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) var(--board-2);
+}
+
 ::selection {
-  background: var(--highlight);
+  background: var(--lit);
   color: var(--ink);
 }
 
@@ -590,7 +595,7 @@ a {
 
 .serving-line {
   fill: none;
-  stroke: var(--ink);
+  stroke: var(--green);
   stroke-width: 2;
   stroke-linejoin: miter;
 }
@@ -632,11 +637,11 @@ a {
 }
 
 .mark-done line {
-  stroke: var(--green);
+  stroke: var(--ink);
 }
 
 .mark-done text {
-  fill: var(--green);
+  fill: var(--ink);
 }
 
 .mark-deadline line {
@@ -648,9 +653,19 @@ a {
   fill: var(--red);
 }
 
-.lit-at {
+.lit-at line {
   stroke: var(--ink);
   stroke-width: 2;
+}
+
+.lit-at-tag {
+  fill: var(--ink);
+}
+
+.lit-at text {
+  fill: var(--board);
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .pod {
@@ -666,7 +681,9 @@ a {
 }
 
 .pod.is-lit .pod-hit {
-  fill: var(--highlight);
+  fill: var(--lit);
+  stroke: var(--ink);
+  stroke-width: 1;
 }
 
 .pod-name {
@@ -798,7 +815,9 @@ a {
 }
 
 .pod-list tr.is-lit {
-  background: var(--highlight);
+  background: var(--lit);
+  outline: 1px solid var(--ink);
+  outline-offset: -1px;
 }
 
 .pod-btn {
@@ -959,7 +978,7 @@ a {
   margin: var(--s-3) 0 0;
   padding: var(--s-2) var(--s-3) var(--s-2) var(--s-5);
   border: 1px solid var(--rule);
-  background: var(--highlight);
+  background: var(--board-2);
   font-size: 0.875rem;
 }
 
@@ -1001,8 +1020,10 @@ a {
 }
 
 .finding.is-lit {
-  background: var(--highlight);
-  box-shadow: 0 0 0 var(--s-2) var(--highlight);
+  background: var(--lit);
+  box-shadow: 0 0 0 var(--s-2) var(--lit);
+  outline: 1px solid var(--ink);
+  outline-offset: var(--s-2);
 }
 
 .finding-head {
@@ -1067,14 +1088,22 @@ a {
   color: var(--ink-2);
 }
 
-.change-table td.name,
-.change-table td.mono {
+.change-table td.field {
+  width: 34%;
+  overflow-wrap: anywhere;
+}
+
+.change-table td.val {
+  width: 1%;
   white-space: nowrap;
 }
 
 .change-table td.why {
-  min-width: 260px;
   color: var(--ink-2);
+}
+
+.change-arrow {
+  display: none;
 }
 
 .btn-row {
@@ -1198,6 +1227,18 @@ a {
 
 .footer p {
   max-width: 90ch;
+}
+
+@media (min-width: 1181px) {
+  /* The inputs stay beside the replay while the findings and suggestion scroll. */
+  .col-left {
+    position: sticky;
+    top: calc(var(--bar-h) + 2px + var(--s-5));
+    max-height: calc(100vh - var(--bar-h) - 2px - var(--s-5) * 2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: var(--s-1);
+  }
 }
 
 @media (max-width: 1180px) {
@@ -1327,5 +1368,45 @@ a {
   *::before,
   *::after {
     transition: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  /* The changes stack: field, then now and suggested, then why. */
+  .change-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .change-table tr {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 2px var(--s-2);
+    padding: var(--s-2) 0;
+    border-bottom: 1px solid var(--rule-3);
+  }
+
+  .change-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .change-table td.field,
+  .change-table td.why {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .change-table td.field {
+    font-weight: 600;
+  }
+
+  .change-arrow {
+    display: inline;
+    color: var(--ink-3);
   }
 }

@@ -25,6 +25,7 @@ export function App() {
   const [which, setWhich] = useState<'current' | 'fix'>('current')
   const [story, setStory] = useState<StoryKey>('good')
   const [litPod, setLitPod] = useState<number | null>(null)
+  const [litPods, setLitPods] = useState<number[]>([])
   const [litAt, setLitAt] = useState<number | null>(null)
   const [litFinding, setLitFinding] = useState<number | null>(null)
   const [tab, setTab] = useState<'share' | 'explain'>('share')
@@ -60,6 +61,7 @@ export function App() {
 
   const clearLit = () => {
     setLitPod(null)
+    setLitPods([])
     setLitAt(null)
     setLitFinding(null)
   }
@@ -93,6 +95,7 @@ export function App() {
       setStory(f.story === 'bad' ? 'bad' : 'good')
       setLitAt(f.at[0] ?? null)
       setLitPod(null)
+      setLitPods(f.pods ?? [])
       setLitFinding(n)
       document.getElementById('board')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     },
@@ -225,9 +228,13 @@ export function App() {
                 which={showFix ? 'fix' : 'current'}
                 hasFix={!!report.fix}
                 onWhich={setWhich}
-                litPod={litPod}
+                litPods={litPod !== null ? [litPod] : showFix ? [] : litPods}
                 litAt={showFix ? null : litAt}
-                onPod={(id) => setLitPod((x) => (x === id ? null : id))}
+                litLabel={litFinding ? `F${litFinding}` : undefined}
+                onPod={(id) => {
+                  setLitPods([])
+                  setLitPod((x) => (x === id ? null : id))
+                }}
               />
               <Findings report={report} highlight={litFinding} onShow={showFinding} />
               <FixPanel

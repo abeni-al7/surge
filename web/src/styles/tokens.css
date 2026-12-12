@@ -17,7 +17,8 @@
   --navy-2: #24466a;
   --sign-text: #fdfefd;
   --sign-rule: #8fb3d1;
-  --highlight: #fbf0c0;
+  /* Selection and followed items: a board-grey tint with an ink outline, never a state colour. */
+  --lit: #d9e1dc;
 
   /* Magnetic name strips: the outgoing shift and the incoming one. */
   --old: #cfd8e6;

@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { Check, Copy, Play as PlayIcon } from 'lucide-react'
 import { secs, type Play, type Report } from '@surge/core'
 import { useCopied } from './useCopied.ts'
@@ -42,9 +43,25 @@ export function FixPanel({ report, onReplay }: { report: Report; onReplay: () =>
           <tbody>
             {fix.changes.map((c) => (
               <tr key={c.field}>
-                <td className="mono">{c.field}</td>
-                <td className="mono">{c.from}</td>
-                <td className="mono is-blue">{c.to}</td>
+                <td className="mono field">
+                  {c.field.split('.').map((part, i) => (
+                    <Fragment key={i}>
+                      {i > 0 && (
+                        <>
+                          .<wbr />
+                        </>
+                      )}
+                      {part}
+                    </Fragment>
+                  ))}
+                </td>
+                <td className="mono val">
+                  {c.from}
+                  <span className="change-arrow" aria-hidden="true">
+                    {' '}→
+                  </span>
+                </td>
+                <td className="mono val is-blue">{c.to}</td>
                 <td className="why">{c.why}</td>
               </tr>
             ))}

@@ -11,8 +11,9 @@ interface Props {
   which: 'current' | 'fix'
   hasFix: boolean
   onWhich: (w: 'current' | 'fix') => void
-  litPod: number | null
+  litPods: number[]
   litAt: number | null
+  litLabel?: string
   onPod: (id: number) => void
 }
 
@@ -59,7 +60,7 @@ export function Stories(p: Props) {
         {storyNote(r, needs)} The top line counts pods serving; the green line is what traffic needs. Below, one strip per pod: outlined while starting, filled while serving, hatched red while it is sent requests it cannot answer, pale while it drains.
         {p.which === 'fix' ? ' Drawn with the suggested fields.' : ''}
       </p>
-      <Board rollout={r} needs={needs} marker={p.which === 'fix' ? 'blue' : 'ink'} litPod={p.litPod} litAt={p.litAt} onPod={p.onPod} label={`${p.story === 'good' ? 'Good' : 'Bad'} release, pods over time`} />
+      <Board rollout={r} needs={needs} marker={p.which === 'fix' ? 'blue' : 'ink'} litPods={p.litPods} litAt={p.litAt} litLabel={p.litLabel} onPod={p.onPod} label={`${p.story === 'good' ? 'Good' : 'Bad'} release, pods over time`} />
       <ul className="legend" aria-label="Key">
         <li>
           <span className="key key-old" /> outgoing pod
@@ -77,12 +78,12 @@ export function Stories(p: Props) {
           <span className="key key-draining" /> draining
         </li>
       </ul>
-      <PodTable r={r} litPod={p.litPod} onPod={p.onPod} />
+      <PodTable r={r} litPods={p.litPods} onPod={p.onPod} />
     </section>
   )
 }
 
-function PodTable({ r, litPod, onPod }: { r: Rollout; litPod: number | null; onPod: (id: number) => void }) {
+function PodTable({ r, litPods, onPod }: { r: Rollout; litPods: number[]; onPod: (id: number) => void }) {
   const at = (t?: number) => (t === undefined ? '' : clockOf(Math.max(0, t)))
   return (
     <details className="pod-list">
@@ -104,7 +105,7 @@ function PodTable({ r, litPod, onPod }: { r: Rollout; litPod: number | null; onP
           </thead>
           <tbody>
             {boardPods(r).map((p) => (
-              <tr key={p.id} className={litPod === p.id ? 'is-lit' : ''}>
+              <tr key={p.id} className={litPods.includes(p.id) ? 'is-lit' : ''}>
                 <th scope="row">
                   <button type="button" className="pod-btn" onClick={() => onPod(p.id)}>
                     {podLabel(r, p)}
