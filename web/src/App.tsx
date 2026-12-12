@@ -1,4 +1,4 @@
-import { ChevronDown, FileText, Link2, Sparkles } from 'lucide-react'
+import { ChevronDown, FileText, Link2, MessageSquareText } from 'lucide-react'
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { EXAMPLES, analyze, toShared, type FactKey, type Finding } from '@surge/core'
 import { FixPanel } from './components/Fix.tsx'
@@ -176,7 +176,7 @@ export function App() {
             <Link2 size={16} aria-hidden="true" /> Share
           </button>
           <button type="button" className="btn btn-bar" onClick={() => openTab('explain')}>
-            <Sparkles size={16} aria-hidden="true" /> Explain
+            <MessageSquareText size={16} aria-hidden="true" /> Explain
           </button>
         </nav>
       </header>

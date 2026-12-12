@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T17:23:09+00:00",
+  "title": "Design System: Surge",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Clinic Wall",
+        "canonical": "#eef2ef",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242524",
+          "#414341",
+          "#5f6260",
+          "#808381",
+          "#a3a6a4",
+          "#c7cac8",
+          "#edefee"
+        ]
+      },
+      "board": {
+        "role": "neutral",
+        "displayName": "Whiteboard",
+        "canonical": "#fdfefd",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a4a5a4",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "board-2": {
+        "role": "neutral",
+        "displayName": "Board Margin",
+        "canonical": "#e5ebe7",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#242624",
+          "#404341",
+          "#5e6260",
+          "#7e8480",
+          "#a2a6a3",
+          "#c7cac8",
+          "#edefed"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Aluminium Rule",
+        "canonical": "#7d8a84",
+        "tonalRamp": [
+          "#090c0b",
+          "#222624",
+          "#3d4441",
+          "#5a645f",
+          "#798680",
+          "#9da8a3",
+          "#c3cbc7",
+          "#eaf0ed"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Light Rule",
+        "canonical": "#c3ccc7",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#232624",
+          "#3f4341",
+          "#5d635f",
+          "#7c8580",
+          "#a0a7a3",
+          "#c5cbc8",
+          "#ecefed"
+        ]
+      },
+      "rule-3": {
+        "role": "neutral",
+        "displayName": "Faint Rule",
+        "canonical": "#e1e7e3",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#242624",
+          "#404341",
+          "#5e6260",
+          "#7e8480",
+          "#a2a6a3",
+          "#c7cac8",
+          "#edefed"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Graphite Ink",
+        "canonical": "#1d2321",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232625",
+          "#3f4342",
+          "#5d6361",
+          "#7d8482",
+          "#a0a7a4",
+          "#c6cac9",
+          "#ecefee"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#47524d",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#222624",
+          "#3d4441",
+          "#5a645f",
+          "#7a8680",
+          "#9ea8a3",
+          "#c3cbc8",
+          "#eaf0ed"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#66716c",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#222624",
+          "#3d4441",
+          "#5b6460",
+          "#7a8580",
+          "#9ea8a3",
+          "#c4cbc8",
+          "#ebf0ed"
+        ]
+      },
+      "navy": {
+        "role": "primary",
+        "displayName": "Ward Sign Navy",
+        "canonical": "#17324a",
+        "tonalRamp": [
+          "#070c11",
+          "#1c2630",
+          "#334454",
+          "#4d647a",
+          "#6986a2",
+          "#90a8c0",
+          "#b9ccde",
+          "#e3f0fd"
+        ]
+      },
+      "navy-2": {
+        "role": "primary",
+        "displayName": "Sign Navy Hover",
+        "canonical": "#24466a",
+        "tonalRamp": [
+          "#060c13",
+          "#192634",
+          "#2f445a",
+          "#476483",
+          "#6285ad",
+          "#8aa8c9",
+          "#b5cce6",
+          "#e0f0ff"
+        ]
+      },
+      "sign-text": {
+        "role": "secondary",
+        "displayName": "Sign Lettering",
+        "canonical": "#fdfefd",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a4a5a4",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "sign-rule": {
+        "role": "secondary",
+        "displayName": "Sign Rule Blue",
+        "canonical": "#8fb3d1",
+        "tonalRamp": [
+          "#060c11",
+          "#1a2731",
+          "#314454",
+          "#4a657b",
+          "#6587a3",
+          "#8da9c1",
+          "#b6ccdf",
+          "#e1f1fe"
+        ]
+      },
+      "lit": {
+        "role": "neutral",
+        "displayName": "Lit Board",
+        "canonical": "#d9e1dc",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232624",
+          "#3f4341",
+          "#5d635f",
+          "#7d8480",
+          "#a1a7a3",
+          "#c6cac7",
+          "#ecefed"
+        ]
+      },
+      "old": {
+        "role": "secondary",
+        "displayName": "Outgoing Shift",
+        "canonical": "#cfd8e6",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#22252a",
+          "#3e4249",
+          "#5b626c",
+          "#7b838f",
+          "#9fa6b0",
+          "#c4c9d2",
+          "#ebeff5"
+        ]
+      },
+      "old-edge": {
+        "role": "secondary",
+        "displayName": "Outgoing Edge",
+        "canonical": "#5e6f8c",
+        "tonalRamp": [
+          "#080b11",
+          "#1f2530",
+          "#394253",
+          "#546279",
+          "#7283a1",
+          "#97a6bf",
+          "#becade",
+          "#e7effd"
+        ]
+      },
+      "new": {
+        "role": "secondary",
+        "displayName": "Incoming Shift",
+        "canonical": "#f2e08a",
+        "tonalRamp": [
+          "#0e0b01",
+          "#2b2506",
+          "#4c4210",
+          "#6f611b",
+          "#94822b",
+          "#b3a665",
+          "#d4ca99",
+          "#f6efcd"
+        ]
+      },
+      "new-edge": {
+        "role": "secondary",
+        "displayName": "Incoming Edge",
+        "canonical": "#8a7520",
+        "tonalRamp": [
+          "#0f0b01",
+          "#2c2507",
+          "#4d4113",
+          "#716020",
+          "#968130",
+          "#b5a568",
+          "#d6c99b",
+          "#f7efce"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Red Marker",
+        "canonical": "#c0302a",
+        "tonalRamp": [
+          "#1a0302",
+          "#44110d",
+          "#73221d",
+          "#a5352d",
+          "#d94b41",
+          "#f27e71",
+          "#ffada1",
+          "#ffdcd3"
+        ]
+      },
+      "red-tint": {
+        "role": "tertiary",
+        "displayName": "Red Wash",
+        "canonical": "#f7dcd8",
+        "tonalRamp": [
+          "#0e0a09",
+          "#2b2321",
+          "#4c3e3c",
+          "#6f5c59",
+          "#947c78",
+          "#b4a09d",
+          "#d5c5c2",
+          "#f7ebea"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Green Marker",
+        "canonical": "#217346",
+        "tonalRamp": [
+          "#030e07",
+          "#102c1b",
+          "#204c32",
+          "#33704b",
+          "#489566",
+          "#79b58e",
+          "#a9d6b7",
+          "#d8f8e2"
+        ]
+      },
+      "blue": {
+        "role": "tertiary",
+        "displayName": "Blue Marker",
+        "canonical": "#1c5cc0",
+        "tonalRamp": [
+          "#020a1d",
+          "#0d2449",
+          "#1c407a",
+          "#2c5eaf",
+          "#407fe5",
+          "#71a5f9",
+          "#a1cbff",
+          "#d3f0ff"
+        ]
+      },
+      "blue-tint": {
+        "role": "tertiary",
+        "displayName": "Blue Wash",
+        "canonical": "#dbe6f7",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#22252b",
+          "#3d424b",
+          "#5a626e",
+          "#798392",
+          "#9da6b2",
+          "#c3cad4",
+          "#eaeff6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The verdict sentence only."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "\"Surge\" in the navy sign band."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Panel titles in the board-margin strip."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Story tab names, finding titles, captions, Share/Explain tabs."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose and leads, 82-90ch."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Hints, board notes, tables, footer."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Fact names and field labels; sentence case."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Fact hints, units, sources, story summaries, legend, verdict cell names."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Verdict numbers."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Manifest textarea, fact inputs, patch."
+      },
+      "axis": {
+        "displayName": "Axis",
+        "purpose": "Board time labels, floor numbers, pod names, mark tags."
+      }
+    },
+    "shadows": [
+      {
+        "name": "story-tab-on",
+        "value": "inset 0 0 0 1px var(--ink)",
+        "purpose": "Doubles the selected story tab's border; a rule, not elevation."
+      },
+      {
+        "name": "active-tab",
+        "value": "inset 0 -3px 0 var(--ink)",
+        "purpose": "Underline on the active Share/Explain tab."
+      },
+      {
+        "name": "lit-finding",
+        "value": "0 0 0 var(--s-2) var(--lit)",
+        "purpose": "Extends a lit finding's tint into its margin; flat, no blur."
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--ink); outline-offset: 2px",
+      "purpose": "All focusable elements."
+    },
+    "selection": {
+      "value": "background var(--lit) with a 1px (board: 1.5px) ink outline",
+      "purpose": "Followed pod and finding on the board, pod table and findings list; ::selection uses the same tint."
+    },
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "state",
+        "value": "160ms",
+        "purpose": "Button background and story tab border changes."
+      },
+      {
+        "name": "highlight",
+        "value": "300ms",
+        "purpose": "Finding lit tint."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transitions off, scroll-behavior auto",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "one-column",
+        "value": "1180px"
+      },
+      {
+        "name": "narrow",
+        "value": "760px"
+      }
+    ],
+    "layout": {
+      "barHeight": "56px",
+      "maxWidth": "1600px",
+      "columns": "4fr 8fr",
+      "boardLabelMargin": "92px",
+      "floorBand": "112px",
+      "timeRail": "26px",
+      "podRow": "22px",
+      "stripHeight": "12px",
+      "maxRows": "30"
+    },
+    "hatch": {
+      "value": "pattern 5x5 rotated 45deg: red-tint ground, 1.5px red line",
+      "purpose": "Seconds under the safe-staffing line and strip segments sent requests they cannot answer."
+    }
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary action on the board (Copy the patch, Share, Explain).",
+      "html": "<button class=\"ds-btn ds-btn-ink\">Copy the patch</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 var(--s-4,16px);border:1px solid transparent;border-radius:0;background:none;font:700 1rem/1.5 var(--sans,'Atkinson Hyperlegible Next',sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1));}.ds-btn:focus-visible{outline:2px solid var(--ink,#1d2321);outline-offset:2px;}.ds-btn:disabled{opacity:.55;cursor:not-allowed;}.ds-btn-ink{background:var(--ink,#1d2321);color:var(--ground,#eef2ef);}.ds-btn-ink:hover:not(:disabled){background:var(--navy-2,#24466a);}"
+    },
+    {
+      "name": "Bar Button",
+      "kind": "button",
+      "refersTo": "button-bar",
+      "description": "Examples, Share and Explain on the navy sign band: sign-rule outline, optional 16px line icon.",
+      "html": "<div style=\"background:#17324a;padding:8px;display:inline-block\"><button class=\"ds-btn ds-btn-bar\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 17H7A5 5 0 0 1 7 7h2\"/><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"/><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"/></svg> Share</button></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 var(--s-4,16px);border:1px solid transparent;border-radius:0;background:none;font:700 1rem/1.5 var(--sans,'Atkinson Hyperlegible Next',sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1));}.ds-btn:focus-visible{outline:2px solid var(--ink,#1d2321);outline-offset:2px;}.ds-btn:disabled{opacity:.55;cursor:not-allowed;}.ds-btn-bar{border-color:var(--sign-rule,#8fb3d1);color:var(--ground,#eef2ef);}.ds-btn-bar:hover{background:var(--navy-2,#24466a);}"
+    },
+    {
+      "name": "Suggestion Button",
+      "kind": "button",
+      "refersTo": "button-suggested",
+      "description": "Blue marker outline, only for actions about the suggested fields.",
+      "html": "<button class=\"ds-btn ds-btn-line\">Replay with the suggested fields</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 var(--s-4,16px);border:1px solid transparent;border-radius:0;background:none;font:700 1rem/1.5 var(--sans,'Atkinson Hyperlegible Next',sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1));}.ds-btn:focus-visible{outline:2px solid var(--ink,#1d2321);outline-offset:2px;}.ds-btn:disabled{opacity:.55;cursor:not-allowed;}.ds-btn-line{border-color:var(--blue,#1c5cc0);color:var(--blue,#1c5cc0);}.ds-btn-line:hover{background:var(--blue-tint,#dbe6f7);}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action with a light-rule outline.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Delete the link</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 var(--s-4,16px);border:1px solid transparent;border-radius:0;background:none;font:700 1rem/1.5 var(--sans,'Atkinson Hyperlegible Next',sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1));}.ds-btn:focus-visible{outline:2px solid var(--ink,#1d2321);outline-offset:2px;}.ds-btn:disabled{opacity:.55;cursor:not-allowed;}.ds-btn-quiet{border-color:var(--rule-2,#c3ccc7);color:var(--ink,#1d2321);}.ds-btn-quiet:hover{background:var(--board-2,#e5ebe7);}"
+    },
+    {
+      "name": "Fact Input",
+      "kind": "input",
+      "refersTo": "input-fact",
+      "description": "A fact YAML does not carry: bold name, caption hint, right-aligned number with unit, and where it came from.",
+      "html": "<div class=\"ds-fact\"><label for=\"ds-f1\">App starts answering<span>From container start to the first good response</span></label><span class=\"ds-in\"><input id=\"ds-f1\" value=\"12\"><span class=\"ds-u\">s</span></span><span class=\"ds-from\">assumed</span></div>",
+      "css": ".ds-fact{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem 5.5rem;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--rule-3,#e1e7e3);font-family:var(--sans,'Atkinson Hyperlegible Next',sans-serif);color:var(--ink,#1d2321);max-width:440px;}.ds-fact label{display:grid;font-size:.9375rem;font-weight:700;}.ds-fact label span{color:var(--ink-2,#47524d);font-size:.8125rem;font-weight:400;line-height:1.35;}.ds-in{display:inline-flex;align-items:center;gap:6px;}.ds-in input{width:4.75rem;min-height:34px;padding:2px 8px;border:1px solid var(--rule,#7d8a84);border-radius:0;background:var(--board,#fdfefd);text-align:right;font:400 .875rem var(--mono,'Atkinson Hyperlegible Mono',monospace);}.ds-in input:focus-visible{outline:2px solid var(--ink,#1d2321);outline-offset:2px;}.ds-u,.ds-from{color:var(--ink-2,#47524d);font-size:.8125rem;}.ds-from{font-style:italic;}"
+    },
+    {
+      "name": "Sign Band",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "Navy ward sign with a 2px sign-rule, bold wordmark with the two-strip glyph, tagline and bar buttons.",
+      "html": "<header class=\"ds-bar\"><span class=\"ds-word\"><svg width=\"30\" height=\"22\" viewBox=\"0 0 30 22\" aria-hidden=\"true\"><rect x=\"1\" y=\"3\" width=\"15\" height=\"6\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"12\" y=\"13\" width=\"17\" height=\"6\" rx=\"1.5\" fill=\"currentColor\"/><path d=\"M1 20.5h28\" stroke=\"currentColor\"/></svg>Surge</span><span class=\"ds-tag\">See a Kubernetes rollout before it runs</span><button class=\"ds-bb\">Examples</button></header>",
+      "css": ".ds-bar{display:flex;align-items:center;gap:24px;min-height:56px;padding:0 24px;background:var(--navy,#17324a);color:var(--ground,#eef2ef);border-bottom:2px solid var(--sign-rule,#8fb3d1);font-family:var(--sans,'Atkinson Hyperlegible Next',sans-serif);}.ds-word{display:inline-flex;align-items:center;gap:8px;font:700 1.625rem/1 var(--sans,'Atkinson Hyperlegible Next',sans-serif);}.ds-word svg{color:var(--sign-text,#fdfefd);}.ds-tag{color:var(--sign-rule,#8fb3d1);font-size:.9375rem;}.ds-bb{margin-left:auto;min-height:40px;padding:0 16px;border:1px solid var(--sign-rule,#8fb3d1);border-radius:0;background:none;color:var(--ground,#eef2ef);font:700 1rem var(--sans,'Atkinson Hyperlegible Next',sans-serif);cursor:pointer;}.ds-bb:hover{background:var(--navy-2,#24466a);}.ds-bb:focus-visible{outline:2px solid var(--ink,#1d2321);outline-offset:2px;}"
+    },
+    {
+      "name": "Fields Switch",
+      "kind": "chip",
+      "refersTo": "segment-on",
+      "description": "Your fields / Suggested; Suggested fills blue when on.",
+      "html": "<div class=\"ds-seg\"><button class=\"is-on\">Your fields</button><button>Suggested</button></div> <div class=\"ds-seg\"><button>Your fields</button><button class=\"is-on is-blue\">Suggested</button></div>",
+      "css": ".ds-seg{display:inline-flex;border:1px solid var(--rule,#7d8a84);}.ds-seg button{min-height:34px;padding:0 12px;border:0;background:var(--board,#fdfefd);color:var(--ink,#1d2321);font:700 .875rem var(--sans,'Atkinson Hyperlegible Next',sans-serif);cursor:pointer;}.ds-seg button+button{border-left:1px solid var(--rule,#7d8a84);}.ds-seg button.is-on{background:var(--ink,#1d2321);color:var(--board,#fdfefd);}.ds-seg button.is-on.is-blue{background:var(--blue,#1c5cc0);}.ds-seg button:focus-visible{outline:2px solid var(--ink,#1d2321);outline-offset:2px;}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Whiteboard in a rule frame with a board-margin title strip and a mono count.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-pt\">Findings <span class=\"ds-count\">3</span></h2><p>Old pods leave the load balancers 5 s after SIGTERM.</p></section>",
+      "css": ".ds-panel{padding:16px 24px 24px;background:var(--board,#fdfefd);border:1px solid var(--rule,#7d8a84);color:var(--ink,#1d2321);font:400 1rem/1.5 var(--sans,'Atkinson Hyperlegible Next',sans-serif);}.ds-pt{display:flex;align-items:baseline;gap:8px;margin:-16px -24px 16px;padding:8px 24px;border-bottom:1px solid var(--rule,#7d8a84);background:var(--board-2,#e5ebe7);font:700 1.1875rem/1.3 var(--sans,'Atkinson Hyperlegible Next',sans-serif);}.ds-count{font:600 .875rem var(--mono,'Atkinson Hyperlegible Mono',monospace);color:var(--ink-2,#47524d);}.ds-panel p{margin:0;}"
+    },
+    {
+      "name": "Finding",
+      "kind": "custom",
+      "refersTo": "severity-problem",
+      "description": "Numbered finding with a square red severity badge, mono field tags, and the lit state (tint plus ink outline).",
+      "html": "<div class=\"ds-finding is-lit\"><div class=\"ds-fh\"><span class=\"ds-fn\">F1</span><span class=\"ds-sev\">Requests fail</span><strong>Old pods refuse requests for 5 s</strong></div><p><span class=\"ds-lbl\">Fields</span><span class=\"ds-tagf\">lifecycle.preStop</span> <span class=\"ds-tagf\">terminationGracePeriodSeconds</span></p></div>",
+      "css": ".ds-finding{display:grid;gap:8px;padding:8px;font:400 .9375rem/1.5 var(--sans,'Atkinson Hyperlegible Next',sans-serif);color:var(--ink,#1d2321);}.ds-finding.is-lit{background:var(--lit,#d9e1dc);outline:1px solid var(--ink,#1d2321);}.ds-fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;}.ds-fn{font:600 .875rem var(--mono,'Atkinson Hyperlegible Mono',monospace);color:var(--ink-2,#47524d);}.ds-sev{padding:1px 8px;border:1px solid var(--red,#c0302a);background:var(--red,#c0302a);color:var(--board,#fdfefd);font-size:.75rem;font-weight:700;}.ds-finding p{margin:0;}.ds-lbl{margin-right:8px;font-weight:700;}.ds-tagf{padding:0 6px;border:1px solid var(--rule-2,#c3ccc7);font:400 .75rem var(--mono,'Atkinson Hyperlegible Mono',monospace);}"
+    },
+    {
+      "name": "Handover Board",
+      "kind": "custom",
+      "refersTo": "strip-new",
+      "description": "Signature: floor step line against the green safe-staffing line with red hatching under it, and magnetic pod strips by shift with their states as shapes.",
+      "html": "<svg class=\"ds-board\" viewBox=\"0 0 360 150\" width=\"360\" height=\"150\" font-family=\"'Atkinson Hyperlegible Mono',monospace\"><defs><pattern id=\"ds-h\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect width=\"5\" height=\"5\" class=\"hg\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" class=\"hl\"/></pattern></defs><line x1=\"140.5\" y1=\"4\" x2=\"140.5\" y2=\"146\" class=\"g\"/><line x1=\"240.5\" y1=\"4\" x2=\"240.5\" y2=\"146\" class=\"g\"/><text x=\"44\" y=\"30\" class=\"nl\" text-anchor=\"end\">needs 3</text><rect x=\"140\" y=\"26\" width=\"80\" height=\"34\" fill=\"url(#ds-h)\"/><line x1=\"50\" x2=\"350\" y1=\"26.5\" y2=\"26.5\" class=\"need\"/><path d=\"M50 18 H140 V44 H220 V18 H350\" class=\"serve\"/><line x1=\"50\" x2=\"350\" y1=\"60.5\" y2=\"60.5\" class=\"base\"/><rect x=\"150\" y=\"58\" width=\"1.5\" height=\"6\" class=\"tick\"/><rect x=\"190\" y=\"58\" width=\"1.5\" height=\"6\" class=\"tick\"/><text x=\"6\" y=\"88\" class=\"pn\">old 1</text><rect x=\"50\" y=\"78\" width=\"90\" height=\"12\" rx=\"2\" class=\"old\"/><rect x=\"140\" y=\"78\" width=\"40\" height=\"12\" rx=\"2\" fill=\"url(#ds-h)\" class=\"ref\"/><text x=\"6\" y=\"110\" class=\"pn\">new 1</text><rect x=\"100\" y=\"100\" width=\"40\" height=\"12\" rx=\"2\" class=\"start\"/><rect x=\"140\" y=\"100\" width=\"210\" height=\"12\" rx=\"2\" class=\"new\"/><text x=\"6\" y=\"132\" class=\"pn\">new 2</text><rect x=\"160\" y=\"122\" width=\"60\" height=\"12\" rx=\"2\" class=\"start\"/><rect x=\"220\" y=\"122\" width=\"130\" height=\"12\" rx=\"2\" class=\"new\"/><line x1=\"300.5\" x2=\"300.5\" y1=\"4\" y2=\"146\" class=\"done\"/><text x=\"296\" y=\"14\" text-anchor=\"end\" class=\"dt\">done 0:22</text></svg>",
+      "css": ".ds-board{display:block;background:var(--board,#fdfefd);border:1px solid var(--rule,#7d8a84);}.ds-board .g{stroke:var(--rule-2,#c3ccc7);shape-rendering:crispEdges;}.ds-board .hg{fill:var(--red-tint,#f7dcd8);}.ds-board .hl{stroke:var(--red,#c0302a);stroke-width:1.5;}.ds-board .need{stroke:var(--green,#217346);stroke-width:1.5;stroke-dasharray:6 3;shape-rendering:crispEdges;}.ds-board .nl{fill:var(--green,#217346);font-size:11px;font-weight:600;}.ds-board .serve{fill:none;stroke:var(--green,#217346);stroke-width:2;}.ds-board .base{stroke:var(--rule,#7d8a84);shape-rendering:crispEdges;}.ds-board .tick{fill:var(--red,#c0302a);}.ds-board .pn{font-size:11.5px;fill:var(--ink-2,#47524d);}.ds-board .old{fill:var(--old,#cfd8e6);stroke:var(--old-edge,#5e6f8c);}.ds-board .new{fill:var(--new,#f2e08a);stroke:var(--new-edge,#8a7520);}.ds-board .start{fill:none;stroke:var(--new-edge,#8a7520);stroke-width:1.25;stroke-dasharray:3 2;}.ds-board .ref{stroke:var(--red,#c0302a);}.ds-board .done{stroke:var(--ink,#1d2321);stroke-width:1.5;shape-rendering:crispEdges;}.ds-board .dt{fill:var(--ink,#1d2321);font-size:11px;font-weight:600;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Ward Handover Board",
+    "overview": "A rolling update is a shift handover, and Surge draws it on the staffing board of a hospital ward. The old shift may leave only once the new one is on the floor; the ward must not drop below safe staffing; anyone who leaves mid-handover leaves patients mid-care. Each pod is a magnetic name strip on its own row, the outgoing shift in cool grey-blue and the incoming shift in pale yellow. The count on the floor runs across the top as a step line against a green safe-staffing line, and dry-wipe marker carries every judgement.\n\nThe surface is a pale clinical wall holding white boards in aluminium-grey hairline frames, under a navy ward sign. It is dense, flat and square: no shadows, no gradients as decoration, no rounded boxes. The only rounded shape in the system is the magnet strip itself, at 2px. Depth comes from tone (wall, board, title strip) and 1px rules. One hyperlegible typeface family does everything: the sans for words, its mono for every field, second and count, with tabular figures set globally.\n\nThe build rejects the category default it was set against: a dark Grafana-style dashboard of line charts, or a Kubernetes-blue admin console.",
+    "keyCharacteristics": [
+      "Pale clinical ground, white boards with 1px grey hairlines, a navy sign band with a 2px light-blue rule.",
+      "Three dry-wipe markers with exclusive meanings: red for problems, green for the safe-staffing line and serving, blue for the suggested fields.",
+      "Magnetic pod strips with a 2px radius and a coloured edge: grey-blue for the outgoing shift, pale yellow for the incoming.",
+      "Selection is an ink outline and a grey board tint, never a marker colour.",
+      "Atkinson Hyperlegible Next for words, Atkinson Hyperlegible Mono for fields, seconds and counts; tabular figures everywhere.",
+      "Every strip length is the exact number of seconds on one shared time axis."
+    ],
+    "rules": [
+      {
+        "name": "The One Marker Rule",
+        "body": "Red marks a problem and nothing else; green marks the safe-staffing line and pods serving and nothing else; blue marks the suggested fields and nothing else. No marker is used for emphasis, branding, links, focus or selection.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lit Is Not a Marker Rule",
+        "body": "A followed pod or finding is shown with a 1px or 1.5px ink outline plus the lit tint, the same on the board, in the pod table and in findings. It never borrows a marker or shift colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Words Too Rule",
+        "body": "Every red mark travels with a word, number or shape (hatching, a cross, a cut, a dashed deadline, a severity label), so no problem is told by colour alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every field name, second, count, pod name and YAML fragment is set in Atkinson Hyperlegible Mono so columns align and values read as copyable.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "No second display face. Hierarchy comes from weight (400 and 700) and size, never from a decorative font, tracking or uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Board Has No Height Rule",
+        "body": "Nothing floats. The examples menu is a whiteboard sheet with a rule border and a sign-rule top edge, not a shadowed popover.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep red for problems, green for the safe-staffing line and serving, and blue for the suggested fields, and nothing else (The One Marker Rule).",
+      "Do show selection as an ink outline with the lit tint (#d9e1dc), identically on the board, in the pod table and in findings.",
+      "Do set every field, second, count and pod name in Atkinson Hyperlegible Mono with tabular figures.",
+      "Do draw every strip to the exact seconds on one shared time axis, with rules and ticks on whole device pixels.",
+      "Do separate with 1px rules (rule, rule-2, rule-3) and tone, never with shadows.",
+      "Do pair every red mark with a word, number or shape, including hatching for refused requests."
+    ],
+    "donts": [
+      "Don't round corners on boxes, fields, buttons, tabs or badges; only magnet strips and their legend keys take the 2px radius.",
+      "Don't add drop shadows, glows or decorative gradients; depth is tone and rules.",
+      "Don't use a marker colour or a shift colour for selection, links, focus or emphasis.",
+      "Don't use sign-rule blue or navy off the sign band, except the sign-rule top edge of the menu it opens.",
+      "Don't introduce a second typeface, uppercase labels or letter-spaced labels.",
+      "Don't colour pods by anything but their shift; state lives in the strip's shape and the markers."
+    ]
+  }
+}
