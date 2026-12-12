@@ -681,9 +681,9 @@ a {
 }
 
 .pod.is-lit .pod-hit {
-  fill: var(--lit);
+  fill: none;
   stroke: var(--ink);
-  stroke-width: 1;
+  stroke-width: 1.5;
 }
 
 .pod-name {
@@ -1238,6 +1238,30 @@ a {
     overflow-y: auto;
     overscroll-behavior: contain;
     padding-right: var(--s-1);
+  }
+
+  .col-more {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 40px;
+    margin-top: calc(var(--s-5) * -1);
+    padding: 0 var(--s-3);
+    border: 0;
+    border-top: 2px solid var(--ink);
+    background: var(--board-2);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-align: left;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 1180px) {
+  .col-more {
+    display: none;
   }
 }
 

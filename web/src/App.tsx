@@ -26,6 +26,21 @@ export function App() {
   const [story, setStory] = useState<StoryKey>('good')
   const [litPod, setLitPod] = useState<number | null>(null)
   const [litPods, setLitPods] = useState<number[]>([])
+  // The left column scrolls on its own on wide screens; say so until its end is in view.
+  const leftRef = useRef<HTMLDivElement>(null)
+  const [leftEnd, setLeftEnd] = useState(true)
+  const onLeftScroll = useCallback(() => {
+    const el = leftRef.current
+    if (el) setLeftEnd(el.scrollHeight - el.scrollTop - el.clientHeight < 24)
+  }, [])
+  useEffect(() => {
+    const el = leftRef.current
+    if (!el) return
+    const ro = new ResizeObserver(onLeftScroll)
+    ro.observe(el)
+    for (const c of Array.from(el.children)) ro.observe(c)
+    return () => ro.disconnect()
+  }, [onLeftScroll])
   const [litAt, setLitAt] = useState<number | null>(null)
   const [litFinding, setLitFinding] = useState<number | null>(null)
   const [tab, setTab] = useState<'share' | 'explain'>('share')
@@ -172,7 +187,7 @@ export function App() {
             {loadError}
           </p>
         )}
-        <div className="col-left">
+        <div className="col-left" ref={leftRef} onScroll={onLeftScroll}>
           <Manifest text={text} parsed={report.parsed} onText={(v) => edited(() => setText(v))} />
           {example && (
             <p className="example-story">
@@ -208,6 +223,11 @@ export function App() {
                 {tab === 'share' ? <SharePanel sharedId={sharedId} makeDoc={(title) => toShared(report, title)} /> : <ExplainPanel report={report} onFinding={citeFinding} />}
               </section>
             </>
+          )}
+          {!leftEnd && (
+            <button type="button" className="col-more" onClick={() => leftRef.current?.scrollBy({ top: leftRef.current.clientHeight * 0.8, behavior: 'smooth' })}>
+              <ChevronDown size={16} aria-hidden="true" /> More below: the Deployment summary, Share and Explain
+            </button>
           )}
         </div>
         <div className="col-right">

@@ -24,6 +24,8 @@ const PROBLEM: Severity[] = ['outage', 'errors', 'capacity']
 export function VerdictBand({ report }: { report: Report }) {
   const p = report.current!
   const g = p.good
+  // SIGKILL cuts requests in flight; that is not a whole second of refusals, but requests still fail.
+  const killed = p.findings.some((f) => f.id === 'killed')
   const b = p.bad
   const needs = p.workload.facts.needs
   const problem = PROBLEM.includes(report.verdict as Severity) || report.verdict === 'stuck'
@@ -47,7 +49,9 @@ export function VerdictBand({ report }: { report: Report }) {
         </div>
         <div>
           <dt>Requests fail for</dt>
-          <dd className={g.errorSeconds ? 'is-red' : 'is-prose'}>{g.errorSeconds ? secs(g.errorSeconds) : 'not at all'}</dd>
+          <dd className={g.errorSeconds ? 'is-red' : killed ? 'is-red is-prose' : 'is-prose'}>
+            {g.errorSeconds ? `${secs(g.errorSeconds)}${killed ? ', plus each kill' : ''}` : killed ? 'whenever a pod is killed' : 'not at all'}
+          </dd>
         </div>
         <div>
           <dt>A bad release</dt>
