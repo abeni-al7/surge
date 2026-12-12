@@ -2,7 +2,7 @@
 
 import type { Rollout } from './sim.ts'
 import type { Workload } from './workload.ts'
-import { pct, plural, secs } from './format.ts'
+import { plural, secs } from './format.ts'
 
 export type Severity = 'outage' | 'errors' | 'capacity' | 'stuck' | 'slow' | 'note'
 export const SEVERITY_ORDER: Severity[] = ['outage', 'errors', 'capacity', 'stuck', 'slow', 'note']

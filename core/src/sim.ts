@@ -218,7 +218,7 @@ export function simulate(w: Workload, story: Story): Rollout {
     const oldLeft = pods.filter((p) => p.version === 'old' && (p.gone ?? Infinity) > t).length
     if (done === undefined && newAvailable === R && oldLeft === 0) done = t
     if (failedAt === undefined && done === undefined && t - lastProgress > w.progressDeadline) failedAt = t
-    if (done !== undefined && t >= done + 5) break
+    if (done !== undefined && t >= done + (story === 'bad' ? 30 : 5)) break
     if (failedAt !== undefined && t >= failedAt + 60) break
   }
   const end = Math.min(t, SIM_LIMIT)

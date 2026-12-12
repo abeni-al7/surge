@@ -1,0 +1,47 @@
+:root {
+  /* The ward: pale clinical walls, white staffing boards in aluminium frames. */
+  --ground: #eef2ef;
+  --board: #fdfefd;
+  --board-2: #e5ebe7;
+  --rule: #7d8a84;
+  --rule-2: #c3ccc7;
+  --rule-3: #e1e7e3;
+
+  /* Dry-wipe ink. */
+  --ink: #1d2321;
+  --ink-2: #47524d;
+  --ink-3: #66716c;
+
+  /* The ward sign over the door. */
+  --navy: #17324a;
+  --navy-2: #24466a;
+  --sign-text: #fdfefd;
+  --sign-rule: #8fb3d1;
+  --highlight: #fbf0c0;
+
+  /* Magnetic name strips: the outgoing shift and the incoming one. */
+  --old: #cfd8e6;
+  --old-edge: #5e6f8c;
+  --new: #f2e08a;
+  --new-edge: #8a7520;
+
+  /* Markers: each owns one meaning. Red for problems, green for the safe-staffing line and serving, blue for the suggestion. */
+  --red: #c0302a;
+  --red-tint: #f7dcd8;
+  --green: #217346;
+  --blue: #1c5cc0;
+  --blue-tint: #dbe6f7;
+
+  --sans: 'Atkinson Hyperlegible Next', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Atkinson Hyperlegible Mono', ui-monospace, Menlo, monospace;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+
+  --bar-h: 56px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

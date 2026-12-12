@@ -33,8 +33,8 @@ export function suggest(w: Workload): Suggestion | undefined {
   const container: Record<string, unknown> = { name: w.container }
 
   // Rolling, never below the old count, at least one new pod at a time.
-  const { surge } = budgets(w.replicas, w.maxSurge, w.maxUnavailable)
-  if (w.strategy === 'Recreate' || w.maxUnavailable !== '0' && w.maxUnavailable !== '0%') {
+  const { surge, unavailable } = budgets(w.replicas, w.maxSurge, w.maxUnavailable)
+  if (w.strategy === 'Recreate' || unavailable > 0) {
     const maxSurge = surge >= 1 && w.strategy !== 'Recreate' ? w.maxSurge : '25%'
     next.strategy = 'RollingUpdate'
     next.maxUnavailable = '0'
